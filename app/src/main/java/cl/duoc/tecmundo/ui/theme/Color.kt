@@ -2,16 +2,20 @@ package cl.duoc.tecmundo.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// paleta de la app: amarillo y cafe tierra como en los mockups
+// Verde bosque para acciones, salvia para superficies y trigo para acentos.
 object ShivaColors {
-    val Yellow = Color(0xFFFACC15)
-    val Lime = Color(0xFFBEF264)
-    val Brown = Color(0xFF6B4A00)
-    val BrownDark = Color(0xFF4A3A00)
-    val BrownText = Color(0xFF8A6A1F)
-    val CreamSoft = Color(0xFFFFFBEF)
-    val Border = Color(0xFFEFE2B8)
-    val Placeholder = Color(0xFF9CA3AF)
-    val Error = Color(0xFFB3261E)
-    val ForestDark = Color(0xFF0B1F14)
+    val Forest = Color(0xFF24634F)
+    val ForestDark = Color(0xFF143A30)
+    val Wheat = Color(0xFFF1C779)
+    val WheatSoft = Color(0xFFFAE9C6)
+    val Sage = Color(0xFFDCEBE3)
+    val SageSoft = Color(0xFFEDF4EF)
+    val Canvas = Color(0xFFFAF9F4)
+    val MutedText = Color(0xFF506459)
+    val Border = Color(0xFFC7D3CA)
+    val Outline = Color(0xFF708579)
+    val Placeholder = Color(0xFF647268)
+    val Error = Color(0xFFA83130)
+    val Pending = Color(0xFF984612)
+    val Online = Color(0xFF268253)
 }

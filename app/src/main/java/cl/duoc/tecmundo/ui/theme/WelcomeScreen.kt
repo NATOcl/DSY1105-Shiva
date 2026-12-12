@@ -71,8 +71,8 @@ fun WelcomeScreen(
         Box(
             Modifier.fillMaxSize().background(
                 Brush.verticalGradient(
-                    0f to Color(0xB3000000),
-                    0.5f to Color(0x66000000),
+                    0f to ShivaColors.ForestDark.copy(alpha = 0.90f),
+                    0.5f to ShivaColors.ForestDark.copy(alpha = 0.72f),
                     1f to ShivaColors.ForestDark
                 )
             )
@@ -85,22 +85,22 @@ fun WelcomeScreen(
             // logo y nombre de la app
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(
-                    Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(ShivaColors.Yellow),
+                    Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(ShivaColors.Wheat),
                     contentAlignment = Alignment.Center
-                ) { Icon(painterResource(R.drawable.ic_logo), null, tint = ShivaColors.BrownDark, modifier = Modifier.size(22.dp)) }
+                ) { Icon(painterResource(R.drawable.ic_logo), null, tint = ShivaColors.ForestDark, modifier = Modifier.size(22.dp)) }
                 Spacer(Modifier.width(10.dp))
                 Text("Shiva", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 18.sp)
             }
 
             Spacer(Modifier.height(36.dp))
             // titulo y bajada principal
-            Text("— AGRICULTURA INTELIGENTE", color = ShivaColors.Lime, fontWeight = FontWeight.Bold,
+            Text("— AGRICULTURA INTELIGENTE", color = ShivaColors.WheatSoft, fontWeight = FontWeight.Bold,
                 fontSize = 12.sp, letterSpacing = 2.sp)
             Spacer(Modifier.height(12.dp))
             Text("Tu campo,\nbajo control.", color = Color.White, fontWeight = FontWeight.ExtraBold,
                 fontSize = 42.sp, lineHeight = 44.sp, letterSpacing = (-1).sp)
             Spacer(Modifier.height(12.dp))
-            Text("Organiza tus parcelas, registra actividades y toma mejores decisiones en cada cultivo.",
+            Text("Registra tus parcelas y solicita aplicaciones, o encuentra trabajos como aplicador.",
                 color = Color(0xCCFFFFFF), fontSize = 15.sp, lineHeight = 21.sp)
 
             // empuja los botones hacia abajo
@@ -110,7 +110,7 @@ fun WelcomeScreen(
             if (accountExists) {
                 Text(
                     "Ya hay una cuenta registrada en este dispositivo.",
-                    color = ShivaColors.Lime, fontSize = 13.sp,
+                    color = ShivaColors.WheatSoft, fontSize = 13.sp,
                     modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp),
                     textAlign = TextAlign.Center
                 )
@@ -124,10 +124,10 @@ fun WelcomeScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text("Iniciar sesión", fontWeight = FontWeight.SemiBold, fontSize = 15.sp,
-                    color = Color(0xFF1F2937), modifier = Modifier.weight(1f))
-                Box(Modifier.size(36.dp).clip(CircleShape).background(ShivaColors.Yellow),
+                    color = ShivaColors.ForestDark, modifier = Modifier.weight(1f))
+                Box(Modifier.size(36.dp).clip(CircleShape).background(ShivaColors.Wheat),
                     contentAlignment = Alignment.Center) {
-                    Icon(painterResource(R.drawable.ic_arrow_right), null, tint = ShivaColors.BrownDark)
+                    Icon(painterResource(R.drawable.ic_arrow_right), null, tint = ShivaColors.ForestDark)
                 }
             }
 
@@ -136,10 +136,11 @@ fun WelcomeScreen(
             // crear cuenta: lleva al registro
             Box(
                 Modifier.fillMaxWidth().height(52.dp).clip(RoundedCornerShape(20.dp))
-                    .background(ShivaColors.Yellow).clickable(onClick = onCreateAccount),
+                    .border(1.dp, ShivaColors.Wheat, RoundedCornerShape(20.dp))
+                    .background(ShivaColors.ForestDark).clickable(onClick = onCreateAccount),
                 contentAlignment = Alignment.Center
             ) {
-                Text("Crear cuenta", fontWeight = FontWeight.Bold, fontSize = 15.sp, color = ShivaColors.BrownDark)
+                Text("Crear cuenta", fontWeight = FontWeight.Bold, fontSize = 15.sp, color = ShivaColors.Wheat)
             }
 
             Spacer(Modifier.height(12.dp))
@@ -183,7 +184,7 @@ private fun LoginProfileSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        containerColor = ShivaColors.CreamSoft,
+        containerColor = ShivaColors.Canvas,
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
         dragHandle = null
     ) {
@@ -194,14 +195,14 @@ private fun LoginProfileSheet(
             // titulo y boton para cerrar
             Row(verticalAlignment = Alignment.Top) {
                 Column(Modifier.weight(1f)) {
-                    Text("BIENVENIDO DE VUELTA", color = Color(0xFF2F6B4F), fontWeight = FontWeight.Bold,
+                    Text("BIENVENIDO DE VUELTA", color = ShivaColors.Forest, fontWeight = FontWeight.Bold,
                         fontSize = 12.sp, letterSpacing = 1.5.sp)
                     Spacer(Modifier.height(6.dp))
                     Text("¿Cómo quieres entrar?", color = ShivaColors.ForestDark,
                         fontWeight = FontWeight.ExtraBold, fontSize = 24.sp)
                 }
                 Box(
-                    Modifier.size(40.dp).clip(CircleShape).background(Color(0xFFFFF1BF))
+                    Modifier.size(40.dp).clip(CircleShape).background(ShivaColors.Sage)
                         .clickable { closeThen(onDismiss) },
                     contentAlignment = Alignment.Center
                 ) {
@@ -211,7 +212,7 @@ private fun LoginProfileSheet(
             }
             Spacer(Modifier.height(8.dp))
             Text("Selecciona tu perfil para acceder directamente a tu espacio.",
-                color = Color(0xFF6B7280), fontSize = 14.sp, lineHeight = 20.sp)
+                color = ShivaColors.MutedText, fontSize = 14.sp, lineHeight = 20.sp)
             Spacer(Modifier.height(20.dp))
 
             ProfileOption(R.drawable.ic_logo, "Entrar como productor",
@@ -234,13 +235,13 @@ private fun ProfileOption(icon: Int, title: String, subtitle: String, onClick: (
         verticalAlignment = Alignment.CenterVertically
     ) {
         Box(
-            Modifier.size(44.dp).clip(RoundedCornerShape(12.dp)).background(ShivaColors.Yellow),
+            Modifier.size(44.dp).clip(RoundedCornerShape(12.dp)).background(ShivaColors.Wheat),
             contentAlignment = Alignment.Center
-        ) { Icon(painterResource(icon), null, tint = ShivaColors.BrownDark, modifier = Modifier.size(22.dp)) }
+        ) { Icon(painterResource(icon), null, tint = ShivaColors.ForestDark, modifier = Modifier.size(22.dp)) }
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
             Text(title, color = ShivaColors.ForestDark, fontWeight = FontWeight.Bold, fontSize = 15.sp)
-            Text(subtitle, color = Color(0xFF6B7280), fontSize = 12.sp)
+            Text(subtitle, color = ShivaColors.MutedText, fontSize = 12.sp)
         }
         Icon(painterResource(R.drawable.ic_arrow_right), null, tint = ShivaColors.ForestDark)
     }

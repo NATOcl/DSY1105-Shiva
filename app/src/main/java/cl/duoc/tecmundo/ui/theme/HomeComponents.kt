@@ -35,12 +35,12 @@ import kotlinx.coroutines.launch
 
 // colores propios de estas pantallas, los demas estan en ShivaColors
 object HomeColors {
-    val Title = Color(0xFF0F3D2E)      // verde oscuro de los titulos
-    val Eyebrow = Color(0xFF3B7A5F)    // verde de las etiquetas chicas
-    val Subtitle = Color(0xFF6B7280)   // gris del texto de apoyo
-    val Pill = Color(0xFFFDE97A)       // amarillo claro de los contadores
-    val Pending = Color(0xFFC2410C)    // naranjo de "PENDIENTE"
-    val Online = Color(0xFF22C55E)     // puntito verde del avatar
+    val Title = ShivaColors.ForestDark      // verde oscuro de los titulos
+    val Eyebrow = ShivaColors.Forest    // verde de las etiquetas chicas
+    val Subtitle = ShivaColors.MutedText   // gris del texto de apoyo
+    val Pill = ShivaColors.WheatSoft       // amarillo claro de los contadores
+    val Pending = ShivaColors.Pending    // naranjo de "PENDIENTE"
+    val Online = ShivaColors.Online     // puntito verde del avatar
 }
 
 // fondo crema con degradado suave, igual que en los mockups
@@ -49,7 +49,7 @@ object HomeColors {
 fun HomeBackground(content: @Composable ColumnScope.() -> Unit) {
     Box(
         Modifier.fillMaxSize().background(
-            Brush.linearGradient(listOf(Color(0xFFFFF1C2), ShivaColors.CreamSoft, ShivaColors.CreamSoft))
+            Brush.linearGradient(listOf(ShivaColors.Sage, ShivaColors.Canvas, ShivaColors.Canvas))
         )
     ) {
         Column(
@@ -68,7 +68,7 @@ fun HomeHeader(userName: String, greeting: String = "BIENVENIDA", onAvatarClick:
         // avatar: circulo cafe con la primera letra del nombre
         Box {
             Box(
-                Modifier.size(40.dp).clip(CircleShape).background(ShivaColors.Brown).clickable(onClick = onAvatarClick),
+                Modifier.size(40.dp).clip(CircleShape).background(ShivaColors.Forest).clickable(onClick = onAvatarClick),
                 contentAlignment = Alignment.Center
             ) {
                 Text(
@@ -100,7 +100,7 @@ fun CountPill(text: String) {
         Modifier.clip(RoundedCornerShape(50)).background(HomeColors.Pill)
             .padding(horizontal = 14.dp, vertical = 7.dp)
     ) {
-        Text(text, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = ShivaColors.BrownDark)
+        Text(text, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = ShivaColors.ForestDark)
     }
 }
 
@@ -128,7 +128,7 @@ fun ProfileDrawerHost(
         drawerContent = {
             ModalDrawerSheet(
                 modifier = Modifier.width(290.dp),
-                drawerContainerColor = ShivaColors.CreamSoft
+                drawerContainerColor = ShivaColors.Canvas
             ) {
                 Box(Modifier.fillMaxSize()) {
                     Column(Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 16.dp)) {
@@ -143,8 +143,8 @@ fun ProfileDrawerHost(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Box(
                                 Modifier.size(56.dp)
-                                    .border(3.dp, ShivaColors.Yellow, CircleShape)
-                                    .padding(4.dp).clip(CircleShape).background(ShivaColors.Brown),
+                                    .border(3.dp, ShivaColors.Wheat, CircleShape)
+                                    .padding(4.dp).clip(CircleShape).background(ShivaColors.Forest),
                                 contentAlignment = Alignment.Center
                             ) {
                                 Text(userName.firstOrNull()?.uppercase() ?: "", color = Color.White,
@@ -168,7 +168,7 @@ fun ProfileDrawerHost(
                                     .padding(vertical = 12.dp, horizontal = 4.dp),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Box(Modifier.size(8.dp).background(ShivaColors.Yellow, CircleShape))
+                                Box(Modifier.size(8.dp).background(ShivaColors.Wheat, CircleShape))
                                 Spacer(Modifier.width(14.dp))
                                 Text("Mi perfil de prestador", fontSize = 14.sp,
                                     fontWeight = FontWeight.Medium, color = HomeColors.Title)
@@ -194,7 +194,7 @@ fun ProfileDrawerHost(
                     // boton X amarillo arriba a la derecha del menu
                     Box(
                         Modifier.align(Alignment.TopEnd).padding(top = 8.dp, end = 8.dp)
-                            .size(36.dp).clip(CircleShape).background(Color(0xFFFFF1C2))
+                            .size(36.dp).clip(CircleShape).background(ShivaColors.Sage)
                             .clickable(onClick = closeDrawer),
                         contentAlignment = Alignment.Center
                     ) {

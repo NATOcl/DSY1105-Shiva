@@ -18,7 +18,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -49,9 +48,7 @@ fun ProviderProfileScreen(
     LaunchedEffect(ownerRut) { viewModel.load(ownerRut) }
 
     Box(
-        Modifier.fillMaxSize().background(
-            Brush.linearGradient(listOf(Color(0xFFFFF1C2), Color.White, ShivaColors.CreamSoft))
-        )
+        Modifier.fillMaxSize().background(ShivaColors.Canvas)
     ) {
         Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().imePadding()) {
 
@@ -61,15 +58,15 @@ fun ProviderProfileScreen(
                     Modifier.size(40.dp).clip(CircleShape).background(Color.White)
                         .clickable(onClick = onBack).align(Alignment.CenterStart),
                     contentAlignment = Alignment.Center
-                ) { Icon(painterResource(R.drawable.ic_back), "Volver", tint = ShivaColors.BrownDark) }
+                ) { Icon(painterResource(R.drawable.ic_back), "Volver", tint = ShivaColors.ForestDark) }
             }
 
             Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 24.dp)) {
                 Text("Perfil de prestador", fontSize = 32.sp, fontWeight = FontWeight.ExtraBold,
-                    color = ShivaColors.BrownDark, letterSpacing = (-0.5).sp)
+                    color = ShivaColors.ForestDark, letterSpacing = (-0.5).sp)
                 Spacer(Modifier.height(8.dp))
                 Text("Cuéntale a los productores qué servicios ofreces y dónde puedes trabajar.",
-                    fontSize = 14.sp, color = Color(0xFF6B5B2E), lineHeight = 20.sp)
+                    fontSize = 14.sp, color = ShivaColors.MutedText, lineHeight = 20.sp)
                 Spacer(Modifier.height(24.dp))
 
                 ChipGroup("SERVICIOS QUE OFRECES", ProviderCatalog.services, ui.services,
@@ -102,7 +99,7 @@ fun ProviderProfileScreen(
                     Switch(
                         checked = ui.available, onCheckedChange = viewModel::onAvailableChange,
                         colors = SwitchDefaults.colors(
-                            checkedTrackColor = ShivaColors.Brown, checkedThumbColor = ShivaColors.Yellow
+                            checkedTrackColor = ShivaColors.Forest, checkedThumbColor = ShivaColors.Wheat
                         )
                     )
                 }
@@ -113,16 +110,16 @@ fun ProviderProfileScreen(
                     Modifier.fillMaxWidth().height(56.dp)
                         .shadow(8.dp, RoundedCornerShape(18.dp))
                         .clip(RoundedCornerShape(18.dp))
-                        .background(ShivaColors.Brown)
+                        .background(ShivaColors.Forest)
                         .clickable { viewModel.onSubmit(ownerRut, onSaved) }
                         .padding(start = 20.dp, end = 10.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text("Guardar perfil", color = Color.White, fontWeight = FontWeight.Bold,
                         fontSize = 15.sp, modifier = Modifier.weight(1f))
-                    Box(Modifier.size(36.dp).clip(CircleShape).background(ShivaColors.Yellow),
+                    Box(Modifier.size(36.dp).clip(CircleShape).background(ShivaColors.Wheat),
                         contentAlignment = Alignment.Center) {
-                        Icon(painterResource(R.drawable.ic_arrow_right), null, tint = ShivaColors.BrownDark)
+                        Icon(painterResource(R.drawable.ic_arrow_right), null, tint = ShivaColors.ForestDark)
                     }
                 }
                 Spacer(Modifier.height(24.dp))
@@ -147,14 +144,14 @@ private fun ChipGroup(
                 val on = option in selected
                 Box(
                     Modifier.weight(1f).clip(RoundedCornerShape(50))
-                        .background(if (on) ShivaColors.Yellow else Color.White)
+                        .background(if (on) ShivaColors.Wheat else Color.White)
                         .clickable { onToggle(option) }
                         .padding(horizontal = 12.dp, vertical = 10.dp),
                     contentAlignment = Alignment.Center
                 ) {
                     Text(option, fontSize = 13.sp,
                         fontWeight = if (on) FontWeight.Bold else FontWeight.Medium,
-                        color = ShivaColors.BrownDark)
+                        color = ShivaColors.ForestDark)
                 }
             }
             // si la fila queda con una sola opcion, rellena el espacio para que mida igual

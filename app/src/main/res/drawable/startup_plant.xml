@@ -1,0 +1,9 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="288dp" android:height="288dp"
+    android:viewportWidth="72" android:viewportHeight="72">
+    <group android:translateX="24" android:translateY="24">
+        <!-- Silueta del brote de ic_logo, centrada dentro del área segura del sistema. -->
+        <path android:name="plant" android:fillColor="@color/startup_plant"
+            android:pathData="M11,12h2v9h-2z M12,14C8,14 5,11.5 4.5,8C8.5,8 12,10 12,14Z M12,11C12,7 14.5,4 19,4C19,8.5 16,11 12,11Z" />
+    </group>
+</vector>

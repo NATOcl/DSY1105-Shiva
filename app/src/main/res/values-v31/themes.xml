@@ -1,0 +1,6 @@
+<resources>
+    <style name="Theme.TecMundo.Starting" parent="Theme.TecMundo">
+        <item name="android:windowSplashScreenBackground">@color/startup_background</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/startup_pulse</item>
+    </style>
+</resources>

@@ -19,7 +19,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -84,9 +83,7 @@ fun LoginScreen(
 
     // mismo fondo crema del registro
     Box(
-        Modifier.fillMaxSize().background(
-            Brush.linearGradient(listOf(Color(0xFFFFF1C2), Color.White, ShivaColors.CreamSoft))
-        )
+        Modifier.fillMaxSize().background(ShivaColors.Canvas)
     ) {
         // imePadding sube el contenido cuando aparece el teclado
         Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().imePadding()) {
@@ -98,11 +95,11 @@ fun LoginScreen(
                         .clickable(onClick = onBack)
                         .align(Alignment.CenterStart),
                     contentAlignment = Alignment.Center
-                ) { Icon(painterResource(R.drawable.ic_back), "Volver", tint = ShivaColors.BrownDark) }
+                ) { Icon(painterResource(R.drawable.ic_back), "Volver", tint = ShivaColors.ForestDark) }
                 Row(Modifier.align(Alignment.Center), verticalAlignment = Alignment.CenterVertically) {
-                    Icon(painterResource(R.drawable.ic_logo), null, tint = ShivaColors.Brown, modifier = Modifier.size(16.dp))
+                    Icon(painterResource(R.drawable.ic_logo), null, tint = ShivaColors.Forest, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text("Shiva", fontWeight = FontWeight.Bold, fontSize = 14.sp, color = ShivaColors.BrownDark)
+                    Text("Shiva", fontWeight = FontWeight.Bold, fontSize = 14.sp, color = ShivaColors.ForestDark)
                 }
             }
 
@@ -112,13 +109,13 @@ fun LoginScreen(
                 Spacer(Modifier.height(10.dp))
                 // titulos de la pantalla
                 Text("ENTRANDO COMO ${profileName.uppercase()}", fontSize = 12.sp, fontWeight = FontWeight.Bold,
-                    color = ShivaColors.BrownText, letterSpacing = 1.sp)
+                    color = ShivaColors.MutedText, letterSpacing = 1.sp)
                 Spacer(Modifier.height(4.dp))
                 Text("Inicia sesión", fontSize = 32.sp, fontWeight = FontWeight.ExtraBold,
-                    color = ShivaColors.BrownDark, letterSpacing = (-0.5).sp)
+                    color = ShivaColors.ForestDark, letterSpacing = (-0.5).sp)
                 Spacer(Modifier.height(8.dp))
                 Text("Ingresa tu correo y contraseña para acceder a tu espacio.",
-                    fontSize = 14.sp, color = Color(0xFF6B5B2E), lineHeight = 20.sp)
+                    fontSize = 14.sp, color = ShivaColors.MutedText, lineHeight = 20.sp)
 
                 Spacer(Modifier.height(24.dp))
                 // mismos campos que el registro, cada uno con su validacion
@@ -142,16 +139,16 @@ fun LoginScreen(
                         .then(if (enabled) Modifier.shadow(8.dp, RoundedCornerShape(18.dp)) else Modifier)
                         .clip(RoundedCornerShape(18.dp))
                         // desactivado: el color se aclara, sin usar alpha sobre todo el boton
-                        .background(if (enabled) ShivaColors.Brown else ShivaColors.Brown.copy(alpha = 0.45f))
+                        .background(if (enabled) ShivaColors.Forest else ShivaColors.Forest.copy(alpha = 0.45f))
                         .clickable(enabled = enabled) { viewModel.onSubmit(profile) }
                         .padding(start = 20.dp, end = 10.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text("Iniciar sesión", color = Color.White, fontWeight = FontWeight.Bold,
                         fontSize = 15.sp, modifier = Modifier.weight(1f))
-                    Box(Modifier.size(36.dp).clip(CircleShape).background(ShivaColors.Yellow),
+                    Box(Modifier.size(36.dp).clip(CircleShape).background(ShivaColors.Wheat),
                         contentAlignment = Alignment.Center) {
-                        Icon(painterResource(R.drawable.ic_arrow_right), null, tint = ShivaColors.BrownDark)
+                        Icon(painterResource(R.drawable.ic_arrow_right), null, tint = ShivaColors.ForestDark)
                     }
                 }
                 Spacer(Modifier.height(24.dp))

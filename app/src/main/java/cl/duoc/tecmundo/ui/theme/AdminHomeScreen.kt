@@ -47,7 +47,7 @@ fun AdminHomeScreen(
                 CountPill("Simulados")
             }
             Spacer(Modifier.height(8.dp))
-            Text("Información para probar el MVP. Solo lectura.",
+            Text("Selecciona una pestaña para consultar los datos de ejemplo de productores, aplicadores y solicitudes.",
                 fontSize = 14.sp, color = HomeColors.Subtitle, lineHeight = 20.sp)
 
             Spacer(Modifier.height(16.dp))
@@ -58,13 +58,13 @@ fun AdminHomeScreen(
                     val on = t == tab
                     Box(
                         Modifier.weight(1f).clip(RoundedCornerShape(50))
-                            .background(if (on) ShivaColors.Yellow else Color.Transparent)
+                            .background(if (on) ShivaColors.Wheat else Color.Transparent)
                             .clickable { tab = t }.padding(vertical = 10.dp),
                         contentAlignment = Alignment.Center
                     ) {
                         Text(t.label, fontSize = 13.sp,
                             fontWeight = if (on) FontWeight.Bold else FontWeight.Medium,
-                            color = ShivaColors.BrownDark)
+                            color = ShivaColors.ForestDark)
                     }
                 }
 

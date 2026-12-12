@@ -145,7 +145,7 @@ class RegisterViewModel(app: Application) : AndroidViewModel(app) {
                 currentState.password
             )
             // avisamos que se registro para mostrar el dialogo de exito
-            _state.update { it.copy(registrationDone = true) }
+            _state.value = RegisterUiState(registrationDone = true)
         }
     }
 

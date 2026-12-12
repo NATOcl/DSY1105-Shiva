@@ -1,0 +1,4 @@
+<objectAnimator xmlns:android="http://schemas.android.com/apk/res/android"
+    android:propertyName="fillAlpha" android:valueType="floatType"
+    android:valueFrom="1" android:valueTo="0.35" android:duration="650"
+    android:repeatMode="reverse" android:repeatCount="infinite" />

@@ -16,7 +16,6 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.SpanStyle
@@ -42,29 +41,14 @@ import cl.duoc.tecmundo.viewmodel.RegisterViewModel
 @Composable
 fun RegisterScreen(
     onBack: () -> Unit,
-    onRegistered: () -> Unit,
     viewModel: RegisterViewModel = viewModel()
 ) {
     // estado actual del formulario
     val uiState by viewModel.state.collectAsStateWithLifecycle()
 
-    // dialogo de exito cuando la cuenta ya se guardo
-    if (uiState.registrationDone) {
-        AlertDialog(
-            onDismissRequest = {},
-            title = { Text("Cuenta creada") },
-            text = { Text("Tu cuenta quedó registrada en este dispositivo.") },
-            confirmButton = {
-                TextButton(onClick = { viewModel.onRegistrationHandled(); onRegistered() }) { Text("Continuar") }
-            }
-        )
-    }
-
     // fondo con degradado suave color crema
     Box(
-        Modifier.fillMaxSize().background(
-            Brush.linearGradient(listOf(Color(0xFFFFF1C2), Color.White, ShivaColors.CreamSoft))
-        )
+        Modifier.fillMaxSize().background(ShivaColors.Canvas)
     ) {
         // imePadding sube el contenido cuando aparece el teclado
         Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().imePadding()) {
@@ -76,11 +60,11 @@ fun RegisterScreen(
                         .clickable(onClick = onBack)
                         .align(Alignment.CenterStart),
                     contentAlignment = Alignment.Center
-                ) { Icon(painterResource(R.drawable.ic_back), "Volver", tint = ShivaColors.BrownDark) }
+                ) { Icon(painterResource(R.drawable.ic_back), "Volver", tint = ShivaColors.ForestDark) }
                 Row(Modifier.align(Alignment.Center), verticalAlignment = Alignment.CenterVertically) {
-                    Icon(painterResource(R.drawable.ic_logo), null, tint = ShivaColors.Brown, modifier = Modifier.size(16.dp))
+                    Icon(painterResource(R.drawable.ic_logo), null, tint = ShivaColors.Forest, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text("Shiva", fontWeight = FontWeight.Bold, fontSize = 14.sp, color = ShivaColors.BrownDark)
+                    Text("Shiva", fontWeight = FontWeight.Bold, fontSize = 14.sp, color = ShivaColors.ForestDark)
                 }
             }
 
@@ -90,19 +74,19 @@ fun RegisterScreen(
             ) {
                 // barrita de progreso del paso 1 de 2
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Box(Modifier.width(28.dp).height(6.dp).clip(CircleShape).background(ShivaColors.Brown))
-                    Box(Modifier.width(10.dp).height(6.dp).clip(CircleShape).background(ShivaColors.Yellow))
+                    Box(Modifier.width(28.dp).height(6.dp).clip(CircleShape).background(ShivaColors.Forest))
+                    Box(Modifier.width(10.dp).height(6.dp).clip(CircleShape).background(ShivaColors.Wheat))
                 }
                 Spacer(Modifier.height(10.dp))
                 // titulos de la pantalla
                 Text("PASO 1 DE 2", fontSize = 12.sp, fontWeight = FontWeight.Bold,
-                    color = ShivaColors.BrownText, letterSpacing = 1.sp)
+                    color = ShivaColors.MutedText, letterSpacing = 1.sp)
                 Spacer(Modifier.height(4.dp))
                 Text("Crea tu cuenta", fontSize = 32.sp, fontWeight = FontWeight.ExtraBold,
-                    color = ShivaColors.BrownDark, letterSpacing = (-0.5).sp)
+                    color = ShivaColors.ForestDark, letterSpacing = (-0.5).sp)
                 Spacer(Modifier.height(8.dp))
-                Text("Empecemos con tus datos para preparar tu espacio de trabajo.",
-                    fontSize = 14.sp, color = Color(0xFF6B5B2E), lineHeight = 20.sp)
+                Text("Elige tu perfil de productor o aplicador y completa tus datos para crear tu cuenta.",
+                    fontSize = 14.sp, color = ShivaColors.MutedText, lineHeight = 20.sp)
 
                 Spacer(Modifier.height(24.dp))
                 // selector de perfil: productor o aplicador
@@ -137,7 +121,7 @@ fun RegisterScreen(
                     Checkbox(
                         checked = uiState.termsAccepted,
                         onCheckedChange = viewModel::onTermsChange,
-                        colors = CheckboxDefaults.colors(checkedColor = ShivaColors.Brown)
+                        colors = CheckboxDefaults.colors(checkedColor = ShivaColors.Forest)
                     )
                     Text(
                         buildAnnotatedString {
@@ -146,7 +130,7 @@ fun RegisterScreen(
                             withStyle(SpanStyle(textDecoration = TextDecoration.Underline)) { append("términos y condiciones") }
                             append(" y la política de privacidad.")
                         },
-                        fontSize = 12.sp, color = ShivaColors.BrownText, lineHeight = 17.sp,
+                        fontSize = 12.sp, color = ShivaColors.MutedText, lineHeight = 17.sp,
                         modifier = Modifier.padding(top = 12.dp)
                     )
                 }
@@ -162,22 +146,22 @@ fun RegisterScreen(
                         .then(if (enabled) Modifier.shadow(8.dp, RoundedCornerShape(18.dp)) else Modifier)
                         .clip(RoundedCornerShape(18.dp))
                         // desactivado: el color se aclara, sin usar alpha sobre todo el boton
-                        .background(if (enabled) ShivaColors.Brown else ShivaColors.Brown.copy(alpha = 0.45f))
+                        .background(if (enabled) ShivaColors.Forest else ShivaColors.Forest.copy(alpha = 0.45f))
                         .clickable(enabled = enabled, onClick = viewModel::onSubmit)
                         .padding(start = 20.dp, end = 10.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text("Crear mi cuenta", color = Color.White, fontWeight = FontWeight.Bold,
                         fontSize = 15.sp, modifier = Modifier.weight(1f))
-                    Box(Modifier.size(36.dp).clip(CircleShape).background(ShivaColors.Yellow),
+                    Box(Modifier.size(36.dp).clip(CircleShape).background(ShivaColors.Wheat),
                         contentAlignment = Alignment.Center) {
-                        Icon(painterResource(R.drawable.ic_arrow_right), null, tint = ShivaColors.BrownDark)
+                        Icon(painterResource(R.drawable.ic_arrow_right), null, tint = ShivaColors.ForestDark)
                     }
                 }
 
                 Spacer(Modifier.height(16.dp))
                 // texto de abajo, solo decorativo por ahora
-                Text("¿Ya tienes una cuenta? Inicia sesión", fontSize = 12.sp, color = ShivaColors.BrownText,
+                Text("¿Ya tienes una cuenta? Inicia sesión", fontSize = 12.sp, color = ShivaColors.MutedText,
                     modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
                 Spacer(Modifier.height(24.dp))
             }
@@ -188,7 +172,7 @@ fun RegisterScreen(
 // etiqueta chiquita que va arriba de cada campo
 @Composable
 internal fun FieldLabel(text: String) {
-    Text(text, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = ShivaColors.BrownText,
+    Text(text, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = ShivaColors.MutedText,
         letterSpacing = 0.8.sp, modifier = Modifier.padding(bottom = 8.dp))
 }
 
@@ -196,7 +180,7 @@ internal fun FieldLabel(text: String) {
 @Composable
 private fun ProfileSelector(selected: ProfileType, onSelect: (ProfileType) -> Unit) {
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(Color(0xFFFFF1C9)).padding(6.dp)
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(ShivaColors.Sage).padding(6.dp)
     ) {
         // una opcion por cada perfil, la elegida se ve en blanco
         ProfileType.entries.forEach { type ->
@@ -211,12 +195,12 @@ private fun ProfileSelector(selected: ProfileType, onSelect: (ProfileType) -> Un
                 Icon(
                     painterResource(if (type == ProfileType.PRODUCTOR) R.drawable.ic_logo else R.drawable.ic_drone),
                     null, modifier = Modifier.size(14.dp),
-                    tint = if (isSelected) ShivaColors.BrownDark else ShivaColors.BrownText
+                    tint = if (isSelected) ShivaColors.ForestDark else ShivaColors.MutedText
                 )
                 Spacer(Modifier.width(6.dp))
                 Text(type.label, fontSize = 12.sp,
                     fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                    color = if (isSelected) ShivaColors.BrownDark else ShivaColors.BrownText)
+                    color = if (isSelected) ShivaColors.ForestDark else ShivaColors.MutedText)
             }
         }
     }
@@ -253,14 +237,14 @@ internal fun ShivaTextField(
             {
                 IconButton(onClick = onTogglePassword) {
                     Icon(painterResource(if (passwordVisible) R.drawable.ic_eye_off else R.drawable.ic_eye),
-                        "Mostrar u ocultar contraseña", tint = ShivaColors.BrownText)
+                        "Mostrar u ocultar contraseña", tint = ShivaColors.MutedText)
                 }
             }
         } else null,
         colors = OutlinedTextFieldDefaults.colors(
-            focusedContainerColor = Color.White, unfocusedContainerColor = Color(0xFFFFFDF6),
-            focusedBorderColor = ShivaColors.Brown, unfocusedBorderColor = ShivaColors.Border,
-            errorBorderColor = ShivaColors.Error, errorContainerColor = Color(0xFFFFFDF6)
+            focusedContainerColor = Color.White, unfocusedContainerColor = ShivaColors.Canvas,
+            focusedBorderColor = ShivaColors.Forest, unfocusedBorderColor = ShivaColors.Border,
+            errorBorderColor = ShivaColors.Error, errorContainerColor = ShivaColors.Canvas
         ),
         // al perder el foco avisamos al viewmodel para que valide
         modifier = Modifier.fillMaxWidth().onFocusChanged {

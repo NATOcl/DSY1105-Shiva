@@ -108,7 +108,7 @@ fun NewParcelScreen(
     ModalBottomSheet(
         onDismissRequest = onBack,
         sheetState = sheetState,
-        containerColor = ShivaColors.CreamSoft,
+        containerColor = ShivaColors.Canvas,
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
         dragHandle = null
     ) {
@@ -125,14 +125,14 @@ fun NewParcelScreen(
                 Column(Modifier.weight(1f)) {
                     Text(
                         "NUEVA PARCELA",
-                        color = ShivaColors.BrownText,
+                        color = ShivaColors.MutedText,
                         fontWeight = FontWeight.Bold,
                         fontSize = 12.sp,
                         letterSpacing = 1.5.sp
                     )
                     Spacer(Modifier.height(6.dp))
                     Text(
-                        "Añade tu terreno", color = ShivaColors.BrownDark,
+                        "Añade tu terreno", color = ShivaColors.ForestDark,
                         fontWeight = FontWeight.ExtraBold, fontSize = 24.sp
                     )
                 }
@@ -140,22 +140,27 @@ fun NewParcelScreen(
                     Modifier
                         .size(40.dp)
                         .clip(CircleShape)
-                        .background(Color(0xFFFFF1BF))
+                        .background(ShivaColors.Sage)
                         .clickable { closeThen(onBack) },
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         painterResource(R.drawable.ic_close), "Cerrar",
-                        tint = ShivaColors.BrownDark, modifier = Modifier.size(18.dp)
+                        tint = ShivaColors.ForestDark, modifier = Modifier.size(18.dp)
                     )
                 }
             }
+            Spacer(Modifier.height(8.dp))
+            Text(
+                "Indica dónde está tu parcela, qué cultivas y cuántas hectáreas tiene para registrarla.",
+                fontSize = 14.sp, color = ShivaColors.MutedText
+            )
             Spacer(Modifier.height(20.dp))
 
             // recuadro de la foto del terreno
             Text(
                 "FOTO DEL TERRENO", fontSize = 12.sp, fontWeight = FontWeight.Bold,
-                color = ShivaColors.BrownText, letterSpacing = 1.sp
+                color = ShivaColors.MutedText, letterSpacing = 1.sp
             )
             Spacer(Modifier.height(8.dp))
             Box(
@@ -163,10 +168,10 @@ fun NewParcelScreen(
                     .fillMaxWidth()
                     .height(160.dp)
                     .clip(RoundedCornerShape(16.dp))
-                    .background(Color(0xFFFFF7DB))
+                    .background(ShivaColors.SageSoft)
                     .drawBehind {
                         drawRoundRect(
-                            color = Color(0xFFE4C95A),
+                            color = ShivaColors.Outline,
                             cornerRadius = CornerRadius(16.dp.toPx()),
                             style = Stroke(
                                 width = 1.dp.toPx(),
@@ -190,13 +195,13 @@ fun NewParcelScreen(
                             Modifier
                                 .size(40.dp)
                                 .clip(CircleShape)
-                                .background(ShivaColors.Yellow),
+                                .background(ShivaColors.Wheat),
                             contentAlignment = Alignment.Center
-                        ) { Text("📷") }
+                        ) { Icon(painterResource(R.drawable.ic_camera), null, tint = ShivaColors.ForestDark) }
                         Spacer(Modifier.height(8.dp))
                         Text(
                             "Tomar una foto", fontWeight = FontWeight.Bold,
-                            color = ShivaColors.Brown
+                            color = ShivaColors.Forest
                         )
                     }
                 }
@@ -257,7 +262,7 @@ fun NewParcelScreen(
                     .height(56.dp)
                     .shadow(8.dp, RoundedCornerShape(18.dp))
                     .clip(RoundedCornerShape(18.dp))
-                    .background(ShivaColors.Brown)
+                    .background(ShivaColors.Forest)
                     .clickable { viewModel.onSubmit(ownerRut, onSaved) }
                     .padding(start = 20.dp, end = 10.dp),
                 verticalAlignment = Alignment.CenterVertically
@@ -270,13 +275,13 @@ fun NewParcelScreen(
                     Modifier
                         .size(36.dp)
                         .clip(CircleShape)
-                        .background(ShivaColors.Yellow),
+                        .background(ShivaColors.Wheat),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         painterResource(R.drawable.ic_arrow_right),
                         null,
-                        tint = ShivaColors.BrownDark
+                        tint = ShivaColors.ForestDark
                     )
                 }
             }
@@ -295,7 +300,7 @@ private fun ChoiceRow(
 ) {
     Text(
         label, fontSize = 12.sp, fontWeight = FontWeight.Bold,
-        color = ShivaColors.BrownText, letterSpacing = 1.sp
+        color = ShivaColors.MutedText, letterSpacing = 1.sp
     )
     Spacer(Modifier.height(8.dp))
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -306,9 +311,9 @@ private fun ChoiceRow(
                     .weight(1f)
                     .height(48.dp)
                     .clip(RoundedCornerShape(14.dp))
-                    .background(if (activa) ShivaColors.Brown else Color(0xFFFFFDF6))
+                    .background(if (activa) ShivaColors.Forest else ShivaColors.Canvas)
                     .border(
-                        1.dp, if (activa) ShivaColors.Brown else ShivaColors.Border,
+                        1.dp, if (activa) ShivaColors.Forest else ShivaColors.Border,
                         RoundedCornerShape(14.dp)
                     )
                     .clickable { onSelect(option) },
@@ -316,7 +321,7 @@ private fun ChoiceRow(
             ) {
                 Text(
                     option, fontWeight = FontWeight.Bold, fontSize = 14.sp,
-                    color = if (activa) Color.White else ShivaColors.BrownDark
+                    color = if (activa) Color.White else ShivaColors.ForestDark
                 )
             }
         }

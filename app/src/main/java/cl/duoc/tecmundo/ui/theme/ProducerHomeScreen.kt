@@ -8,15 +8,14 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
+import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.PathEffect
-import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.res.painterResource
+import cl.duoc.tecmundo.R
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -59,12 +58,14 @@ fun ProducerHomeScreen(
                 CountPill(if (parcels.size == 1) "1 activa" else "${parcels.size} activas")
             }
             Spacer(Modifier.height(8.dp))
-            Text("Revisa tus cultivos o publica una solicitud de aplicación.",
+            Text(
+                if (parcels.isEmpty()) "Aún no tienes parcelas. Añade la primera para solicitar una aplicación."
+                else "Selecciona una parcela para ver su actividad o solicitar una aplicación.",
                 fontSize = 14.sp, color = HomeColors.Subtitle, lineHeight = 20.sp)
 
             Spacer(Modifier.height(20.dp))
-            // lista con scroll: primero las parcelas y al final el boton de anadir
             LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                item { AddParcelCard(onAddParcel) }
                 items(parcels, key = { it.id }) { parcel ->
                     ParcelCard(
                         parcel = parcel,
@@ -72,45 +73,30 @@ fun ProducerHomeScreen(
                         onRequestClick = { onRequestClick(parcel) }
                     )
                 }
-                item { AddParcelCard(onAddParcel) }
             }
         }
     }
 }
 
-// tarjeta con borde punteado para anadir una parcela nueva
 @Composable
 private fun AddParcelCard(onClick: () -> Unit) {
     val shape = RoundedCornerShape(20.dp)
     Row(
-        Modifier.fillMaxWidth().clip(shape).background(Color(0xFFFFF7DB))
+        Modifier.fillMaxWidth().clip(shape).background(ShivaColors.Forest)
             .clickable(onClick = onClick)
-            .drawBehind {
-                // dibuja el borde punteado (compose no trae uno hecho, se dibuja a mano)
-                drawRoundRect(
-                    color = Color(0xFFE4C95A),
-                    cornerRadius = CornerRadius(20.dp.toPx()),
-                    style = Stroke(
-                        width = 1.dp.toPx(),
-                        // 10 de linea y 8 de espacio, se repite
-                        pathEffect = PathEffect.dashPathEffect(floatArrayOf(10f, 8f))
-                    )
-                )
-            }
             .padding(16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        // circulo amarillo con el signo mas
         Box(
-            Modifier.size(44.dp).clip(CircleShape).background(ShivaColors.Yellow),
+            Modifier.size(44.dp).clip(CircleShape).background(ShivaColors.Wheat),
             contentAlignment = Alignment.Center
-        ) { Text("+", fontSize = 26.sp, fontWeight = FontWeight.Medium, color = ShivaColors.BrownDark) }
+        ) { Icon(painterResource(R.drawable.ic_logo), null, tint = ShivaColors.ForestDark) }
         Spacer(Modifier.width(14.dp))
         // textos de la tarjeta
         Column {
-            Text("Añadir nueva parcela", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = HomeColors.Title)
+            Text("Añadir parcela", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = Color.White)
             Spacer(Modifier.height(2.dp))
-            Text("Registra ubicación, cultivo y superficie", fontSize = 12.sp, color = ShivaColors.BrownText)
+            Text("Registra ubicación, cultivo y superficie", fontSize = 12.sp, color = ShivaColors.SageSoft)
         }
     }
 }
@@ -136,7 +122,7 @@ private fun ParcelCard(
         Box(
             Modifier
                 .fillMaxWidth()
-                .background(Color(0xFF4A3A00))
+                .background(ShivaColors.ForestDark)
                 .clickable(onClick = onCardClick)
         ) {
             if (imagen != null) {
@@ -152,7 +138,7 @@ private fun ParcelCard(
                         // la zona solo se muestra si la parcela la tiene
                         if (parcel.zone.isNotBlank()) {
                             Text(parcel.zone.uppercase(), fontSize = 11.sp, fontWeight = FontWeight.Bold,
-                                color = ShivaColors.Yellow, letterSpacing = 1.sp)
+                                color = ShivaColors.Wheat, letterSpacing = 1.sp)
                             Spacer(Modifier.height(2.dp))
                         }
                         Text(parcel.name, fontSize = 20.sp, fontWeight = FontWeight.ExtraBold,
@@ -162,7 +148,7 @@ private fun ParcelCard(
                     Box(
                         Modifier.size(36.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.25f)),
                         contentAlignment = Alignment.Center
-                    ) { Text("›", fontSize = 22.sp, color = Color.White) }
+                    ) { Icon(painterResource(R.drawable.ic_arrow_right), null, tint = Color.White) }
                 }
 
                 Spacer(Modifier.height(16.dp))
@@ -184,13 +170,16 @@ private fun ParcelCard(
         Box(
             Modifier
                 .fillMaxWidth()
-                .background(ShivaColors.Yellow)
+                .background(ShivaColors.Wheat)
                 .clickable(onClick = onRequestClick)
                 .padding(vertical = 14.dp),
             contentAlignment = Alignment.Center
         ) {
-            Text("+  Solicitar aplicación", fontSize = 13.sp, fontWeight = FontWeight.Bold,
-                color = ShivaColors.BrownDark)
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Icon(painterResource(R.drawable.ic_drone), null, Modifier.size(20.dp), tint = ShivaColors.ForestDark)
+                Text("Solicitar aplicación", fontSize = 13.sp, fontWeight = FontWeight.Bold,
+                    color = ShivaColors.ForestDark)
+            }
         }
     }
 }

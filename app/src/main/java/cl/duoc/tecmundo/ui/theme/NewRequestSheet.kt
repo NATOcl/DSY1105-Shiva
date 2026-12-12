@@ -33,11 +33,14 @@ import cl.duoc.tecmundo.model.ApplicationRequest
 import cl.duoc.tecmundo.model.Parcel
 import cl.duoc.tecmundo.ui.ShivaTextField
 import kotlinx.coroutines.launch
+import androidx.compose.material3.SheetValue
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun NewRequestSheet(
     parcel: Parcel,
+    sending: Boolean,
+    publishFailed: Boolean,
     onDismiss: () -> Unit,
     onPublish: (ApplicationRequest) -> Unit
 ) {
@@ -56,7 +59,9 @@ fun NewRequestSheet(
         else -> null
     }
 
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val currentlySending by androidx.compose.runtime.rememberUpdatedState(sending)
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true,
+        confirmValueChange = { it != SheetValue.Hidden || !currentlySending })
     val scope = rememberCoroutineScope()
 
     fun closeThen(action: () -> Unit) {
@@ -67,9 +72,9 @@ fun NewRequestSheet(
     }
 
     ModalBottomSheet(
-        onDismissRequest = onDismiss,
+        onDismissRequest = { if (!sending) onDismiss() },
         sheetState = sheetState,
-        containerColor = ShivaColors.CreamSoft,
+        containerColor = ShivaColors.Canvas,
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
         dragHandle = null
     ) {
@@ -90,14 +95,19 @@ fun NewRequestSheet(
                         fontWeight = FontWeight.ExtraBold, fontSize = 24.sp)
                 }
                 Box(
-                    Modifier.size(40.dp).clip(CircleShape).background(Color(0xFFFFF1BF))
-                        .clickable { closeThen(onDismiss) },
+                    Modifier.size(40.dp).clip(CircleShape).background(ShivaColors.Sage)
+                        .clickable(enabled = !sending) { closeThen(onDismiss) },
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(painterResource(R.drawable.ic_close), "Cerrar",
                         tint = HomeColors.Title, modifier = Modifier.size(18.dp))
                 }
             }
+            Spacer(Modifier.height(8.dp))
+            Text(
+                "Elige el tipo de producto y el horario, e indica cuántas hectáreas necesitas tratar para publicar tu solicitud.",
+                fontSize = 14.sp, color = HomeColors.Subtitle
+            )
             Spacer(Modifier.height(20.dp))
 
             RequestChoiceRow("TIPO DE PRODUCTO", listOf("Granulado", "Líquido"), product) { product = it }
@@ -123,11 +133,16 @@ fun NewRequestSheet(
             )
 
             Spacer(Modifier.height(16.dp))
+            if (publishFailed) {
+                Text("No se pudo confirmar la publicación. Revisa tu conexión e inténtalo de nuevo.",
+                    color = ShivaColors.Error, fontSize = 14.sp)
+                Spacer(Modifier.height(8.dp))
+            }
             Row(
                 Modifier.fillMaxWidth().height(56.dp)
                     .clip(RoundedCornerShape(18.dp))
                     .background(HomeColors.Title)
-                    .clickable {
+                    .clickable(enabled = !sending) {
                         touched = true
                         if (hectaresError == null && number != null) {
                             val nuevaSolicitud = ApplicationRequest(
@@ -142,19 +157,19 @@ fun NewRequestSheet(
                                 notes = comments.trim(),
                                 parcelId = parcel.id
                             )
-                            closeThen { onPublish(nuevaSolicitud) }
+                            onPublish(nuevaSolicitud)
                         }
                     }
                     .padding(start = 20.dp, end = 10.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text("Publicar solicitud", color = Color.White, fontWeight = FontWeight.Bold,
+                Text(if (sending) "Publicando…" else "Publicar solicitud", color = Color.White, fontWeight = FontWeight.Bold,
                     fontSize = 15.sp, modifier = Modifier.weight(1f))
                 Box(
-                    Modifier.size(36.dp).clip(CircleShape).background(ShivaColors.Yellow),
+                    Modifier.size(36.dp).clip(CircleShape).background(ShivaColors.Wheat),
                     contentAlignment = Alignment.Center
                 ) {
-                    Icon(painterResource(R.drawable.ic_arrow_right), null, tint = ShivaColors.BrownDark)
+                    Icon(painterResource(R.drawable.ic_arrow_right), null, tint = ShivaColors.ForestDark)
                 }
             }
         }
@@ -169,7 +184,7 @@ private fun RequestChoiceRow(
     onSelect: (String) -> Unit
 ) {
     Text(label, fontSize = 12.sp, fontWeight = FontWeight.Bold,
-        color = ShivaColors.BrownText, letterSpacing = 1.sp)
+        color = ShivaColors.MutedText, letterSpacing = 1.sp)
     Spacer(Modifier.height(8.dp))
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         options.forEach { option ->
@@ -177,8 +192,8 @@ private fun RequestChoiceRow(
             Box(
                 Modifier.weight(1f).height(48.dp)
                     .clip(RoundedCornerShape(14.dp))
-                    .background(if (activa) Color(0xFFFFF1BF) else Color.White)
-                    .border(1.dp, if (activa) ShivaColors.Yellow else ShivaColors.Border, RoundedCornerShape(14.dp))
+                    .background(if (activa) ShivaColors.Sage else Color.White)
+                    .border(1.dp, if (activa) ShivaColors.Wheat else ShivaColors.Border, RoundedCornerShape(14.dp))
                     .clickable { onSelect(option) },
                 contentAlignment = Alignment.Center
             ) {

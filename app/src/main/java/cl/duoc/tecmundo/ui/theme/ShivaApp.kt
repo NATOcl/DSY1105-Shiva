@@ -2,6 +2,18 @@ package cl.duoc.tecmundo.ui
 
 import android.app.Activity
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.core.*
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.res.colorResource
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.unit.dp
+import cl.duoc.tecmundo.R
+import cl.duoc.tecmundo.viewmodel.SessionState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
@@ -25,6 +37,11 @@ import cl.duoc.tecmundo.ui.theme.NewParcelScreen
 import cl.duoc.tecmundo.viewmodel.ParcelListViewModel
 import cl.duoc.tecmundo.viewmodel.ProviderProfileViewModel
 import cl.duoc.tecmundo.viewmodel.RequestListViewModel
+import cl.duoc.tecmundo.viewmodel.RegisterViewModel
+import cl.duoc.tecmundo.viewmodel.PublicationStatus
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import cl.duoc.tecmundo.ui.theme.ProviderProfileScreen
 
 private enum class AppScreen { WELCOME, REGISTER, LOGIN }
@@ -39,8 +56,13 @@ fun ShivaApp(
     var currentScreen by rememberSaveable { mutableStateOf(AppScreen.WELCOME) }
     var loginProfile by rememberSaveable { mutableStateOf(ProfileType.PRODUCTOR) }
 
-    val activeUser by session.activeUser.collectAsStateWithLifecycle()
-    val user = activeUser
+    val sessionState by session.state.collectAsStateWithLifecycle()
+    val ready = sessionState as? SessionState.Ready
+    if (ready == null) {
+        StartupLoading()
+        return
+    }
+    val user = ready.user
     var addingParcel by rememberSaveable { mutableStateOf(false) }
     var selectedParcelId by rememberSaveable { mutableStateOf<Long?>(null) }
     var requestParcelId by rememberSaveable { mutableStateOf<Long?>(null) }
@@ -57,9 +79,27 @@ fun ShivaApp(
         WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars =
             user != null || currentScreen != AppScreen.WELCOME
     }
+    fun logOut() {
+        currentScreen = AppScreen.WELCOME
+        session.logOut()
+    }
+    if (user != null) {
+        val registration: RegisterViewModel = viewModel()
+        val registrationState by registration.state.collectAsStateWithLifecycle()
+        if (registrationState.registrationDone) {
+            AlertDialog(
+                onDismissRequest = registration::onRegistrationHandled,
+                title = { Text("Cuenta creada") },
+                text = { Text("Tu cuenta quedó registrada en este dispositivo.") },
+                confirmButton = {
+                    TextButton(onClick = registration::onRegistrationHandled) { Text("Continuar") }
+                }
+            )
+        }
+    }
     if (user != null && Validators.isAdminEmail(user.email)) {
         // sesion con correo @adminshiva.com: se abre el panel de administracion
-        AdminHomeScreen(onLogOut = { session.logOut() })
+        AdminHomeScreen(onLogOut = ::logOut)
     } else if (user != null) {
         when (user.profile) {
             ProfileType.PRODUCTOR -> {
@@ -94,20 +134,34 @@ fun ShivaApp(
                         onAddParcel = { addingParcel = true },
                         onParcelClick = { selectedParcelId = it.id },
                         onRequestClick = { requestParcelId = it.id },
-                        onLogOut = { session.logOut() }
+                        onLogOut = ::logOut
                     )
                 }
 
                 if (requestParcel != null) {
-                    NewRequestSheet(
-                        parcel = requestParcel,
-                        onDismiss = { requestParcelId = null },
-                        onPublish = { nuevaSolicitud ->
-                            requestList.crearSolicitud(nuevaSolicitud) {
-                                requestedIds = requestedIds + requestParcel.id
-                            }
-                            requestParcelId = null
+                    val publication by requestList.publication.collectAsStateWithLifecycle()
+                    fun closePublication() {
+                        if (publication == PublicationStatus.PUBLISHED) {
+                            requestedIds = requestedIds + requestParcel.id
                         }
+                        requestParcelId = null
+                        requestList.clearPublication()
+                    }
+                    if (publication == PublicationStatus.PUBLISHED) {
+                        AlertDialog(
+                            onDismissRequest = ::closePublication,
+                            title = { Text("¡Solicitud publicada!") },
+                            text = { Text("Tu solicitud para ${requestParcel.name} ya está disponible para los aplicadores. Ahora está a la espera de una oferta.") },
+                            confirmButton = {
+                                TextButton(onClick = ::closePublication) { Text("Entendido") }
+                            }
+                        )
+                    } else NewRequestSheet(
+                        parcel = requestParcel,
+                        sending = publication == PublicationStatus.SENDING,
+                        publishFailed = publication == PublicationStatus.FAILED,
+                        onDismiss = ::closePublication,
+                        onPublish = requestList::crearSolicitud
                     )
                 }
             }
@@ -125,7 +179,7 @@ fun ShivaApp(
                         requests = requests,
                         hasProfile = savedProfile != null,
                         onEditProfile = { editingProfile = true },
-                        onLogOut = { session.logOut() }
+                        onLogOut = ::logOut
                     )
                 }
             }
@@ -144,8 +198,7 @@ fun ShivaApp(
             AppScreen.REGISTER -> {
                 BackHandler { currentScreen = AppScreen.WELCOME }
                 RegisterScreen(
-                    onBack = { currentScreen = AppScreen.WELCOME },
-                    onRegistered = { currentScreen = AppScreen.WELCOME }
+                    onBack = { currentScreen = AppScreen.WELCOME }
                 )
             }
 
@@ -158,5 +211,19 @@ fun ShivaApp(
                 )
             }
         }
+    }
+}
+
+@Composable
+private fun StartupLoading() {
+    val opacity by rememberInfiniteTransition(label = "Carga").animateFloat(
+        initialValue = 1f, targetValue = 0.35f,
+        animationSpec = infiniteRepeatable(tween(650), RepeatMode.Reverse),
+        label = "Pulso del brote"
+    )
+    Box(Modifier.fillMaxSize().background(colorResource(R.color.startup_background)),
+        contentAlignment = Alignment.Center) {
+        Image(painterResource(R.drawable.startup_plant), "Cargando Shiva",
+            Modifier.size(288.dp).graphicsLayer { alpha = opacity })
     }
 }

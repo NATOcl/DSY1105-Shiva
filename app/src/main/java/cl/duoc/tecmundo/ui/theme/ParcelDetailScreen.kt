@@ -11,6 +11,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -26,10 +27,12 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import cl.duoc.tecmundo.model.Parcel
+import cl.duoc.tecmundo.R
 
 // pantalla de detalle de una parcela: se abre al tocar una tarjeta de "Mis parcelas"
 @Composable
@@ -52,13 +55,13 @@ fun ParcelDetailScreen(
 
     // toda la pantalla es una columna con scroll, sobre fondo crema
     Column(
-        Modifier.fillMaxSize().background(ShivaColors.CreamSoft).verticalScroll(rememberScrollState())
+        Modifier.fillMaxSize().background(ShivaColors.Canvas).verticalScroll(rememberScrollState())
     ) {
         // ---------- foto de arriba (con las esquinas de abajo redondeadas) ----------
         Box(
             Modifier.fillMaxWidth().height(280.dp)
                 .clip(RoundedCornerShape(bottomStart = 32.dp, bottomEnd = 32.dp))
-                .background(ShivaColors.BrownDark)
+                .background(ShivaColors.ForestDark)
         ) {
             if (imagen != null) {
                 Image(imagen, "Foto de la parcela", Modifier.matchParentSize(),
@@ -76,12 +79,12 @@ fun ParcelDetailScreen(
                     .size(40.dp).clip(CircleShape).background(Color.Black.copy(alpha = 0.4f))
                     .clickable(onClick = onBack),
                 contentAlignment = Alignment.Center
-            ) { Text("‹", fontSize = 26.sp, color = Color.White) }
+            ) { Icon(painterResource(R.drawable.ic_back), "Volver", tint = Color.White) }
 
             // textos abajo a la izquierda: cultivo, nombre y zona
             Column(Modifier.align(Alignment.BottomStart).padding(20.dp)) {
                 Text(parcel.crop.uppercase(), fontSize = 12.sp, fontWeight = FontWeight.Bold,
-                    color = ShivaColors.Yellow, letterSpacing = 1.5.sp)
+                    color = ShivaColors.Wheat, letterSpacing = 1.5.sp)
                 Spacer(Modifier.height(4.dp))
                 Text(parcel.name, fontSize = 30.sp, fontWeight = FontWeight.ExtraBold, color = Color.White)
                 Spacer(Modifier.height(4.dp))
@@ -94,6 +97,13 @@ fun ParcelDetailScreen(
         }
 
         Spacer(Modifier.height(16.dp))
+
+        Text(
+            "Consulta la superficie, el cultivo y la actividad reciente de esta parcela.",
+            modifier = Modifier.padding(horizontal = 20.dp),
+            fontSize = 14.sp, color = HomeColors.Subtitle
+        )
+        Spacer(Modifier.height(12.dp))
 
         // ---------- los dos recuadros: superficie y tipo de cultivo ----------
         Row(
@@ -174,7 +184,7 @@ private fun ActivityItem(title: String, detail: String) {
         Modifier.fillMaxWidth().shadow(2.dp, shape).background(Color.White, shape).padding(16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Box(Modifier.size(10.dp).clip(CircleShape).background(ShivaColors.Yellow))
+        Box(Modifier.size(10.dp).clip(CircleShape).background(ShivaColors.Wheat))
         Spacer(Modifier.width(12.dp))
         Column {
             Text(title, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = HomeColors.Title)

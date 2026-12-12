@@ -10,6 +10,7 @@ import cl.duoc.tecmundo.ui.ShivaApp
 // unica activity de la app, todo lo demas son pantallas compose
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
+        setTheme(R.style.Theme_TecMundo)
         super.onCreate(savedInstanceState)
         // deja que la app dibuje debajo de las barras del sistema
         enableEdgeToEdge()

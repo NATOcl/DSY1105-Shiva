@@ -5,7 +5,7 @@
     android:viewportWidth="24"
     android:viewportHeight="24">
     <path
-        android:pathData="M12,3.5V8M12,16V20.5M3.5,12H8M16,12H20.5M12,9.4a2.6,2.6 0 1,0 0.01,0"
+        android:pathData="M6,6l12,12M18,6L6,18 M9,6a3,3 0,1 1,-6,0a3,3 0,1 1,6,0z M21,6a3,3 0,1 1,-6,0a3,3 0,1 1,6,0z M9,18a3,3 0,1 1,-6,0a3,3 0,1 1,6,0z M21,18a3,3 0,1 1,-6,0a3,3 0,1 1,6,0z"
         android:strokeColor="#FF000000"
         android:strokeWidth="2"
         android:strokeLineCap="round" />

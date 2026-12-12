@@ -2,4 +2,8 @@
 <resources>
 
     <style name="Theme.TecMundo" parent="android:Theme.Material.Light.NoActionBar" />
+
+    <style name="Theme.TecMundo.Starting" parent="Theme.TecMundo">
+        <item name="android:windowBackground">@drawable/startup_background</item>
+    </style>
 </resources>

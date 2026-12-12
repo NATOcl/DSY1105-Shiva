@@ -89,7 +89,7 @@ fun ApplicatorHomeScreen(
                 Row(
                     Modifier.fillMaxWidth()
                         .clip(RoundedCornerShape(16.dp))
-                        .background(Color(0xFFFFF7DB))
+                        .background(ShivaColors.SageSoft)
                         .clickable(onClick = onEditProfile)
                         .padding(14.dp),
                     verticalAlignment = Alignment.CenterVertically
@@ -104,10 +104,10 @@ fun ApplicatorHomeScreen(
                         Text(
                             "Agrega tus servicios y cobertura para que te encuentren.",
                             fontSize = 12.sp,
-                            color = ShivaColors.BrownText
+                            color = ShivaColors.MutedText
                         )
                     }
-                    Text("›", fontSize = 24.sp, color = ShivaColors.BrownDark)
+                    Icon(painterResource(R.drawable.ic_arrow_right), null, tint = ShivaColors.ForestDark)
                 }
                 Spacer(Modifier.height(16.dp))
             }
@@ -170,7 +170,7 @@ fun ApplicatorHomeScreen(
                     Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(16.dp))
-                        .background(Color(0xFF104432))
+                        .background(ShivaColors.ForestDark)
                         .padding(14.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -178,12 +178,12 @@ fun ApplicatorHomeScreen(
                         Modifier
                             .size(30.dp)
                             .clip(CircleShape)
-                            .background(ShivaColors.Yellow),
+                            .background(ShivaColors.Wheat),
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
                             "✓",
-                            color = ShivaColors.BrownDark,
+                            color = ShivaColors.ForestDark,
                             fontWeight = FontWeight.Bold
                         )
                     }
@@ -199,7 +199,7 @@ fun ApplicatorHomeScreen(
                         )
                         Text(
                             "Tu oferta fue enviada al productor.",
-                            color = Color(0xFFC7D9D0),
+                            color = ShivaColors.Sage,
                             fontSize = 12.sp
                         )
                     }
@@ -294,13 +294,13 @@ private fun RequestCard(
                     Modifier
                         .size(28.dp)
                         .clip(CircleShape)
-                        .background(ShivaColors.Yellow),
+                        .background(ShivaColors.Wheat),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.ic_arrow_right),
                         contentDescription = "Ver solicitud",
-                        tint = ShivaColors.BrownDark,
+                        tint = ShivaColors.ForestDark,
                         modifier = Modifier.size(14.dp)
                     )
                 }
@@ -313,7 +313,7 @@ private fun RequestCard(
                 Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(12.dp))
-                    .background(Color(0xFFFFF9DF))
+                    .background(ShivaColors.WheatSoft)
                     .padding(horizontal = 10.dp, vertical = 7.dp)
             ) {
                 Text(
@@ -388,7 +388,7 @@ private fun OfferDetailsDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        containerColor = Color(0xFFFFFDF5),
+        containerColor = ShivaColors.Canvas,
         shape = RoundedCornerShape(24.dp),
         title = {
             // En esta parte mostramos la distancia y el nombre de la parcela elegida.
@@ -411,6 +411,10 @@ private fun OfferDetailsDialog(
         },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text(
+                    "Revisa las condiciones del trabajo e indica tu precio por hectárea para enviar una oferta.",
+                    fontSize = 14.sp, color = HomeColors.Subtitle
+                )
                 // Aqui aparece quien publico la solicitud.
                 Column(
                     Modifier
@@ -449,7 +453,7 @@ private fun OfferDetailsDialog(
                     Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(14.dp))
-                        .background(Color(0xFFFFF6D9))
+                        .background(ShivaColors.SageSoft)
                         .padding(12.dp)
                 ) {
                     Text(
@@ -481,7 +485,7 @@ private fun OfferDetailsDialog(
                         price = input.filter { it.isDigit() }.take(9)
                     },
                     modifier = Modifier.fillMaxWidth(),
-                    placeholder = { Text("$ 00.000 CLP", color = Color(0xFF9AA69F)) },
+                    placeholder = { Text("$ 00.000 CLP", color = ShivaColors.Placeholder) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     shape = RoundedCornerShape(14.dp)
@@ -494,7 +498,7 @@ private fun OfferDetailsDialog(
                 onClick = onSend,
                 enabled = price.isNotBlank() && price.toLongOrNull() != null,
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = Color(0xFF104432),
+                    containerColor = ShivaColors.ForestDark,
                     contentColor = Color.White
                 ),
                 shape = RoundedCornerShape(14.dp),
@@ -504,7 +508,7 @@ private fun OfferDetailsDialog(
             ) {
                 Text("Enviar oferta", fontWeight = FontWeight.Bold)
                 Spacer(Modifier.width(8.dp))
-                Text("›", fontSize = 24.sp, color = ShivaColors.Yellow)
+                Icon(painterResource(R.drawable.ic_arrow_right), null, tint = ShivaColors.Wheat)
             }
         },
         dismissButton = {
